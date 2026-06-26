@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
-from src.models import AnalyzeTicketRequest
+from src.models import AnalyzeTicketRequest, AnalyzeTicketResponse
 from src.agent import agent
 
 app = FastAPI()
@@ -17,5 +17,8 @@ async def health_check():
 
 
 @app.post("/analyze-ticket")
-def analyze_ticket(request: AnalyzeTicketRequest) -> str:
-    return "API is working as expected!"
+async def analyze_ticket(request: AnalyzeTicketRequest) -> AnalyzeTicketResponse:
+    user_prompt = request.model_dump_json()
+
+    response: AnalyzeTicketResponse = await agent.run(user_prompt)
+    return response.output

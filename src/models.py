@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Any, Dict
 from enum import Enum
 
+
 class TransactionType(str, Enum):
     transfer = "transfer"
     payment = "payment"
@@ -10,17 +11,20 @@ class TransactionType(str, Enum):
     settlement = "settlement"
     refund = "refund"
 
+
 class TransactionStatus(str, Enum):
     completed = "completed"
     failed = "failed"
     pending = "pending"
     reversed = "reversed"
 
+
 # --- Response Enums ---
 class EvidenceVerdict(str, Enum):
     consistent = "consistent"
     inconsistent = "inconsistent"
     insufficient_data = "insufficient_data"
+
 
 class CaseType(str, Enum):
     wrong_transfer = "wrong_transfer"
@@ -32,11 +36,13 @@ class CaseType(str, Enum):
     phishing_or_social_engineering = "phishing_or_social_engineering"
     other = "other"
 
+
 class Severity(str, Enum):
     low = "low"
     medium = "medium"
     high = "high"
     critical = "critical"
+
 
 class Department(str, Enum):
     customer_support = "customer_support"
@@ -46,6 +52,7 @@ class Department(str, Enum):
     agent_operations = "agent_operations"
     fraud_risk = "fraud_risk"
 
+
 class TransactionHistoryEntry(BaseModel):
     transaction_id: str
     timestamp: str
@@ -54,6 +61,7 @@ class TransactionHistoryEntry(BaseModel):
     counterparty: str
     status: TransactionStatus
 
+
 class AnalyzeTicketRequest(BaseModel):
     ticket_id: str
     complaint: str
@@ -61,8 +69,11 @@ class AnalyzeTicketRequest(BaseModel):
     channel: Optional[str] = None
     user_type: Optional[str] = None
     campaign_context: Optional[str] = None
-    transaction_history: Optional[List[TransactionHistoryEntry]] = Field(default_factory=list)
+    transaction_history: Optional[List[TransactionHistoryEntry]] = Field(
+        default_factory=list
+    )
     metadata: Optional[Dict[str, Any]] = None
+
 
 class AnalyzeTicketResponse(BaseModel):
     ticket_id: str
@@ -71,9 +82,17 @@ class AnalyzeTicketResponse(BaseModel):
     case_type: CaseType
     severity: Severity
     department: Department
-    agent_summary: str = Field(description="Concise agent-ready summary of the case (1-2 sentences).")
-    recommended_next_action: str = Field(description="Suggested operational next step for the support agent. MUST respect safety rules.")
-    customer_reply: str = Field(description="Safe official reply that respects all safety rules.")
-    human_review_required: bool = Field(description="True for disputes, suspicious cases, high value cases, or ambiguous evidence.")
+    agent_summary: str = Field(
+        description="Concise agent-ready summary of the case (1-2 sentences)."
+    )
+    recommended_next_action: str = Field(
+        description="Suggested operational next step for the support agent. MUST respect safety rules."
+    )
+    customer_reply: str = Field(
+        description="Safe official reply that respects all safety rules."
+    )
+    human_review_required: bool = Field(
+        description="True for disputes, suspicious cases, high value cases, or ambiguous evidence."
+    )
     confidence: Optional[float] = Field(None, ge=0.0, le=1.0)
     reason_codes: Optional[List[str]] = None
