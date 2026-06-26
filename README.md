@@ -3,7 +3,7 @@
 
 
 ## 🚀 Live Submission
-* **Live Base URL:** [https://queuestorminvestigator.vercel.app/](https://queuestorminvestigator.vercel.app/) 
+* **Live Base URL:** [https://investigator.rozario.xyz/](https://investigator.rozario.xyz/) 
 * **Health Check:** `GET /health`
 * **Analyze Endpoint:** `POST /analyze-ticket`
 ---
