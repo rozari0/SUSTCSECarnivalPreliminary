@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional, Any, Dict
+from typing import List, Optional, Any, Dict, Literal
 from enum import Enum
 
 
@@ -63,11 +63,18 @@ class TransactionHistoryEntry(BaseModel):
 
 
 class AnalyzeTicketRequest(BaseModel):
-    ticket_id: str
-    complaint: str
-    language: Optional[str] = None
-    channel: Optional[str] = None
-    user_type: Optional[str] = None
+    ticket_id: str = Field(..., max_length=100)
+    complaint: str = Field(
+        ...,
+        max_length=2000,
+        description="Customer complaint. Max length enforced to prevent context exhaustion.",
+    )
+    language: Literal["en", "bn", "mixed"] | None = None
+    channel: (
+        Literal["in_app_chat", "call_center", "email", "merchant_portal", "field_agent"]
+        | None
+    ) = None
+    user_type: Literal["customer", "merchant", "agent", "unknown"] | None = None
     campaign_context: Optional[str] = None
     transaction_history: Optional[List[TransactionHistoryEntry]] = Field(
         default_factory=list
