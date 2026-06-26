@@ -25,4 +25,6 @@ async def analyze_ticket(request: AnalyzeTicketRequest) -> AnalyzeTicketResponse
     user_prompt = request.model_dump_json()
 
     response: AnalyzeTicketResponse = await agent.run(user_prompt)
-    return response.output
+    response = response.output
+    response.ticket_id = request.ticket_id
+    return response
