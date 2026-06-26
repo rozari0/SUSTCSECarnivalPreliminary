@@ -3,7 +3,11 @@ from fastapi.responses import RedirectResponse
 from src.models import AnalyzeTicketRequest, AnalyzeTicketResponse
 from src.agent import agent
 
-app = FastAPI()
+app = FastAPI(
+    title="QueueStorm Investigator API",
+    description="An internal SupportOps AI copilot for a major digital finance platform.",
+    version="0.1.0",
+)
 
 
 @app.get("/", include_in_schema=False)
